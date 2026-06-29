@@ -31,3 +31,18 @@ tests/test_manipulation_functions.py::test_Cast_21[from-<U0-to-float8_e5m2]  # r
 tests/test_manipulation_functions.py::test_Cast_21[from-<U0-to-float8_e5m2fnuz]  # reference Cast does not parse strings to this data type
 tests/test_manipulation_functions.py::test_Cast_21[from-<U0-to-uint4]  # reference Cast does not parse strings to this data type
 tests/test_manipulation_functions.py::test_Cast_21[from-<U0-to-int4]  # reference Cast does not parse strings to this data type
+
+# Pow
+tests/test_elementwise.py::test_Pow_13[int8-int32]   # NumPy raises for integers to negative integer powers
+tests/test_elementwise.py::test_Pow_13[int8-int64]   # NumPy raises for integers to negative integer powers
+tests/test_elementwise.py::test_Pow_13[int16-int32]  # NumPy raises for integers to negative integer powers
+tests/test_elementwise.py::test_Pow_13[int16-int64]  # NumPy raises for integers to negative integer powers
+tests/test_elementwise.py::test_Pow_13[int32-int32]  # NumPy raises for integers to negative integer powers
+tests/test_elementwise.py::test_Pow_13[int32-int64]  # NumPy raises for integers to negative integer powers
+tests/test_elementwise.py::test_Pow_13[int64-int32]  # NumPy raises for integers to negative integer powers
+tests/test_elementwise.py::test_Pow_13[int64-int64]  # NumPy raises for integers to negative integer powers
+
+# Attention: only the no-past variants exercise nonpad_kv_seqlen; the past (KV-cache) variants pass.
+tests/test_attention.py::test_Attention_24[no_past-v24-float16] # reference impl crashes on broadcasting nonpad_kv_seqlen padding mask with in-place addition
+tests/test_attention.py::test_Attention_24[no_past-v24-float32] # reference impl crashes on broadcasting nonpad_kv_seqlen padding mask with in-place addition
+tests/test_attention.py::test_Attention_24[no_past-v24-float64] # reference impl crashes on broadcasting nonpad_kv_seqlen padding mask with in-place addition
