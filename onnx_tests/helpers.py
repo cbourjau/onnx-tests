@@ -1,6 +1,7 @@
 from collections.abc import Callable
 from typing import Any
 
+import ml_dtypes
 import numpy as np
 import spox
 from hypothesis import strategies as st
@@ -13,6 +14,26 @@ from .config import run_candidate
 from .runtime_wrappers import run_reference
 
 
+def _is_ml_dtype(dtype: np.dtype) -> bool:
+    """Whether ``dtype`` is an extended ``ml_dtypes`` dtype (bfloat16, float8, ...)."""
+    return dtype.type.__module__ == "ml_dtypes"
+
+
+def _is_float_dtype(dtype: np.dtype) -> bool:
+    """Whether ``dtype`` represents floating point values.
+
+    Most ``ml_dtypes`` report a ``kind`` of ``"V"`` (void) rather than ``"f"``, so we
+    determine floatness via ``ml_dtypes.finfo`` instead.
+    """
+    if not _is_ml_dtype(dtype):
+        return dtype.kind == "f"
+    try:
+        ml_dtypes.finfo(dtype)
+        return True
+    except ValueError:
+        return False
+
+
 def arrays(
     dtype: np.dtype | st.SearchStrategy[np.dtype],
     shape: tuple[int, ...] | st.SearchStrategy[tuple[int, ...]],
@@ -23,6 +44,20 @@ def arrays(
     max_value: int | float | None = None,
     min_value: int | float | None = None,
 ) -> st.SearchStrategy[np.ndarray]:
+    # ``ml_dtypes`` dtypes (bfloat16, float8, int4, ...) are not understood by
+    # Hypothesis' array generation. Generate the values in a natively supported base
+    # dtype and cast to the target dtype afterwards.
+    if isinstance(dtype, np.dtype) and _is_ml_dtype(dtype):
+        return _ml_dtype_arrays(
+            dtype,
+            shape,
+            fill=fill,
+            unique=unique,
+            allow_nan=allow_nan,
+            max_value=max_value,
+            min_value=min_value,
+        )
+
     def ensure_scalars_are_rank0_arrays(arr: np.ndarray) -> np.ndarray:
         return np.asarray(arr)
 
@@ -46,6 +81,45 @@ def arrays(
         .map(clip_very_large_floats)
         .map(ensure_scalars_are_rank0_arrays)
     )
+
+
+def _ml_dtype_arrays(
+    dtype: np.dtype,
+    shape: tuple[int, ...] | st.SearchStrategy[tuple[int, ...]],
+    *,
+    fill: st.SearchStrategy[Any] | None,
+    unique: bool,
+    allow_nan: bool | None,
+    max_value: int | float | None,
+    min_value: int | float | None,
+) -> st.SearchStrategy[np.ndarray]:
+    """Generate arrays of an extended ``ml_dtypes`` dtype.
+
+    Values are drawn in a natively supported base dtype within the representable range
+    of the target dtype and then cast, so that no value overflows to infinity.
+    """
+    is_float = _is_float_dtype(dtype)
+    base_dtype: np.dtype
+    if is_float:
+        info: Any = ml_dtypes.finfo(dtype)
+        base_dtype = np.dtype("float32")
+    else:
+        info = ml_dtypes.iinfo(dtype)
+        base_dtype = np.dtype("int32")
+
+    lo = float(info.min) if min_value is None else max(min_value, float(info.min))
+    hi = float(info.max) if max_value is None else min(max_value, float(info.max))
+
+    base = arrays(
+        base_dtype,
+        shape,
+        fill=fill,
+        unique=unique,
+        allow_nan=allow_nan if is_float else None,
+        max_value=hi,
+        min_value=lo,
+    )
+    return base.map(lambda arr: arr.astype(dtype))
 
 
 @st.composite
@@ -125,6 +199,10 @@ def assert_allclose(
         kwargs = {"rtol": 1e-5}
     elif actual.dtype == np.float64:
         kwargs = {"rtol": 1e-7}
+    elif _is_ml_dtype(actual.dtype) and _is_float_dtype(actual.dtype):
+        # Low-precision floats (bfloat16, float8, ...): use a few epsilons of the
+        # dtype as the relative tolerance.
+        kwargs = {"rtol": 4 * float(ml_dtypes.finfo(actual.dtype).eps)}
 
     np.testing.assert_allclose(actual, desired, **kwargs, err_msg=err_msg)  # type: ignore
 
@@ -157,6 +235,14 @@ class SchemaWrapper:
             "tensor(double)": np.dtype("float64"),
             "tensor(string)": np.dtype("str"),
             "tensor(bool)": np.dtype("bool"),
+            "tensor(bfloat16)": np.dtype(ml_dtypes.bfloat16),
+            "tensor(float8e4m3fn)": np.dtype(ml_dtypes.float8_e4m3fn),
+            "tensor(float8e4m3fnuz)": np.dtype(ml_dtypes.float8_e4m3fnuz),
+            "tensor(float8e5m2)": np.dtype(ml_dtypes.float8_e5m2),
+            "tensor(float8e5m2fnuz)": np.dtype(ml_dtypes.float8_e5m2fnuz),
+            "tensor(uint4)": np.dtype(ml_dtypes.uint4),
+            "tensor(int4)": np.dtype(ml_dtypes.int4),
+            "tensor(float4e2m1)": np.dtype(ml_dtypes.float4_e2m1fn),
         }
 
         out = {}

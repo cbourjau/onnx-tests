@@ -416,8 +416,8 @@ def pow(
     )
 
     inputs: list = [
-        draw(hyn.arrays(dtype_x, shape_x)),
-        draw(hyn.arrays(dtype_y, shape_y)),
+        draw(h.arrays(dtype_x, shape_x)),
+        draw(h.arrays(dtype_y, shape_y)),
     ]
     return TestCaseDraw(inputs=inputs, attribute_kwargs={}, spox_fun=op.pow)
 
