@@ -328,3 +328,142 @@ tests/test_elementwise.py::test_Pow_13[int16-float64]  # NOT_IMPLEMENTED
 tests/test_elementwise.py::test_Pow_13[float16-int32]  # ORT and reference differ
 tests/test_elementwise.py::test_Pow_13[float16-int64]  # ORT and reference differ
 tests/test_elementwise.py::test_Pow_13[float32-int32]  # ORT and reference differ
+
+
+# ml_dtypes (bfloat16, float8, int4/uint4, float4): ORT CPU EP has no
+# kernels for most operators on these types.
+tests/test_array_properties.py::test_Size_21[v21-bfloat16]  # NOT_IMPLEMENTED
+tests/test_array_properties.py::test_Size_21[v21-float8_e4m3fn]  # NOT_IMPLEMENTED
+tests/test_array_properties.py::test_Size_21[v21-float8_e4m3fnuz]  # NOT_IMPLEMENTED
+tests/test_array_properties.py::test_Size_21[v21-float8_e5m2]  # NOT_IMPLEMENTED
+tests/test_array_properties.py::test_Size_21[v21-float8_e5m2fnuz]  # NOT_IMPLEMENTED
+tests/test_array_properties.py::test_Size_21[v21-uint4]  # NOT_IMPLEMENTED
+tests/test_array_properties.py::test_Size_21[v21-int4]  # NOT_IMPLEMENTED
+tests/test_creation_functions.py::test_ConstantOfShape_21[v21-uint4]  # NOT_IMPLEMENTED
+tests/test_creation_functions.py::test_ConstantOfShape_21[v21-int4]  # NOT_IMPLEMENTED
+tests/test_creation_functions.py::test_ConstantOfShape_21[v21-float8_e4m3fn]  # ORT ConstantOfShape does not support this data type
+tests/test_creation_functions.py::test_ConstantOfShape_21[v21-float8_e4m3fnuz]  # ORT ConstantOfShape does not support this data type
+tests/test_creation_functions.py::test_ConstantOfShape_21[v21-float8_e5m2]  # ORT ConstantOfShape does not support this data type
+tests/test_creation_functions.py::test_ConstantOfShape_21[v21-float8_e5m2fnuz]  # ORT ConstantOfShape does not support this data type
+tests/test_elementwise.py::test_Add_14[v17-bfloat16]  # NOT_IMPLEMENTED
+tests/test_elementwise.py::test_Clip_13[v17-bfloat16]  # ORT rejects this data type for the operator
+tests/test_elementwise.py::test_Div_14[v17-bfloat16]  # NOT_IMPLEMENTED
+tests/test_elementwise.py::test_Equal_13[v17-bfloat16]  # NOT_IMPLEMENTED
+tests/test_elementwise.py::test_Equal_19[v19-bfloat16]  # NOT_IMPLEMENTED
+tests/test_elementwise.py::test_Greater_13[v17-bfloat16]  # NOT_IMPLEMENTED
+tests/test_elementwise.py::test_GreaterOrEqual_16[v17-bfloat16]  # NOT_IMPLEMENTED
+tests/test_elementwise.py::test_Less_13[v17-bfloat16]  # NOT_IMPLEMENTED
+tests/test_elementwise.py::test_LessOrEqual_16[v17-bfloat16]  # NOT_IMPLEMENTED
+tests/test_elementwise.py::test_PRelu_16[v17-bfloat16]  # NOT_IMPLEMENTED
+tests/test_elementwise.py::test_Mod_13[v17-bfloat16]  # NOT_IMPLEMENTED
+tests/test_elementwise.py::test_Mul_14[v17-bfloat16]  # NOT_IMPLEMENTED
+tests/test_elementwise.py::test_Sub_14[v17-bfloat16]  # NOT_IMPLEMENTED
+tests/test_elementwise.py::test_Abs_13[v17-bfloat16]  # NOT_IMPLEMENTED
+tests/test_elementwise.py::test_Ceil_13[v17-bfloat16]  # NOT_IMPLEMENTED
+tests/test_elementwise.py::test_Erf_13[v17-bfloat16]  # NOT_IMPLEMENTED
+tests/test_elementwise.py::test_Exp_13[v17-bfloat16]  # NOT_IMPLEMENTED
+tests/test_elementwise.py::test_Floor_13[v17-bfloat16]  # NOT_IMPLEMENTED
+tests/test_elementwise.py::test_Hardmax_13[v17-bfloat16]  # NOT_IMPLEMENTED
+tests/test_elementwise.py::test_IsNaN_13[v17-bfloat16]  # NOT_IMPLEMENTED
+tests/test_elementwise.py::test_Log_13[v17-bfloat16]  # NOT_IMPLEMENTED
+tests/test_elementwise.py::test_Neg_13[v17-bfloat16]  # NOT_IMPLEMENTED
+tests/test_elementwise.py::test_Reciprocal_13[v17-bfloat16]  # NOT_IMPLEMENTED
+tests/test_elementwise.py::test_Sigmoid_13[v17-bfloat16]  # NOT_IMPLEMENTED
+tests/test_elementwise.py::test_Softmax_13[v17-bfloat16]  # NOT_IMPLEMENTED
+tests/test_elementwise.py::test_Sqrt_13[v17-bfloat16]  # NOT_IMPLEMENTED
+tests/test_elementwise.py::test_Tanh_13[v17-bfloat16]  # NOT_IMPLEMENTED
+tests/test_elementwise.py::test_LeakyRelu_16[v17-bfloat16]  # NOT_IMPLEMENTED
+tests/test_elementwise.py::test_Relu_14[v17-bfloat16]  # NOT_IMPLEMENTED
+tests/test_elementwise.py::test_Pow_13[uint8-bfloat16]  # NOT_IMPLEMENTED
+tests/test_elementwise.py::test_Pow_13[uint16-bfloat16]  # NOT_IMPLEMENTED
+tests/test_elementwise.py::test_Pow_13[uint32-bfloat16]  # NOT_IMPLEMENTED
+tests/test_elementwise.py::test_Pow_13[uint64-bfloat16]  # NOT_IMPLEMENTED
+tests/test_elementwise.py::test_Pow_13[int8-bfloat16]  # NOT_IMPLEMENTED
+tests/test_elementwise.py::test_Pow_13[int16-bfloat16]  # NOT_IMPLEMENTED
+tests/test_elementwise.py::test_Pow_13[int32-bfloat16]  # NOT_IMPLEMENTED
+tests/test_elementwise.py::test_Pow_13[int64-bfloat16]  # NOT_IMPLEMENTED
+tests/test_elementwise.py::test_Pow_13[float16-bfloat16]  # NOT_IMPLEMENTED
+tests/test_elementwise.py::test_Pow_13[float32-bfloat16]  # NOT_IMPLEMENTED
+tests/test_elementwise.py::test_Pow_13[float64-bfloat16]  # NOT_IMPLEMENTED
+tests/test_elementwise.py::test_Pow_13[bfloat16-int32]  # NOT_IMPLEMENTED
+tests/test_elementwise.py::test_Pow_13[bfloat16-int64]  # NOT_IMPLEMENTED
+tests/test_elementwise.py::test_Pow_13[bfloat16-float16]  # NOT_IMPLEMENTED
+tests/test_elementwise.py::test_Pow_13[bfloat16-float32]  # NOT_IMPLEMENTED
+tests/test_elementwise.py::test_Pow_13[bfloat16-float64]  # NOT_IMPLEMENTED
+tests/test_elementwise.py::test_Pow_13[bfloat16-bfloat16]  # NOT_IMPLEMENTED
+tests/test_linalg.py::test_Det_22[v22-bfloat16]  # NOT_IMPLEMENTED
+tests/test_linalg.py::test_MatMul_13[v17-bfloat16]  # NOT_IMPLEMENTED
+tests/test_manipulation_functions.py::test_Cast_21[from-float16-to-uint4]  # NOT_IMPLEMENTED
+tests/test_manipulation_functions.py::test_Cast_21[from-float16-to-int4]  # NOT_IMPLEMENTED
+tests/test_manipulation_functions.py::test_Cast_21[from-float32-to-uint4]  # NOT_IMPLEMENTED
+tests/test_manipulation_functions.py::test_Cast_21[from-float32-to-int4]  # NOT_IMPLEMENTED
+tests/test_manipulation_functions.py::test_Cast_21[from-float64-to-uint4]  # NOT_IMPLEMENTED
+tests/test_manipulation_functions.py::test_Cast_21[from-float64-to-int4]  # NOT_IMPLEMENTED
+tests/test_manipulation_functions.py::test_Cast_21[from-int8-to-uint4]  # NOT_IMPLEMENTED
+tests/test_manipulation_functions.py::test_Cast_21[from-int8-to-int4]  # NOT_IMPLEMENTED
+tests/test_manipulation_functions.py::test_Cast_21[from-int16-to-uint4]  # NOT_IMPLEMENTED
+tests/test_manipulation_functions.py::test_Cast_21[from-int16-to-int4]  # NOT_IMPLEMENTED
+tests/test_manipulation_functions.py::test_Cast_21[from-int32-to-uint4]  # NOT_IMPLEMENTED
+tests/test_manipulation_functions.py::test_Cast_21[from-int32-to-int4]  # NOT_IMPLEMENTED
+tests/test_manipulation_functions.py::test_Cast_21[from-int64-to-uint4]  # NOT_IMPLEMENTED
+tests/test_manipulation_functions.py::test_Cast_21[from-int64-to-int4]  # NOT_IMPLEMENTED
+tests/test_manipulation_functions.py::test_Cast_21[from-uint8-to-uint4]  # NOT_IMPLEMENTED
+tests/test_manipulation_functions.py::test_Cast_21[from-uint8-to-int4]  # NOT_IMPLEMENTED
+tests/test_manipulation_functions.py::test_Cast_21[from-uint16-to-uint4]  # NOT_IMPLEMENTED
+tests/test_manipulation_functions.py::test_Cast_21[from-uint16-to-int4]  # NOT_IMPLEMENTED
+tests/test_manipulation_functions.py::test_Cast_21[from-uint32-to-uint4]  # NOT_IMPLEMENTED
+tests/test_manipulation_functions.py::test_Cast_21[from-uint32-to-int4]  # NOT_IMPLEMENTED
+tests/test_manipulation_functions.py::test_Cast_21[from-uint64-to-uint4]  # NOT_IMPLEMENTED
+tests/test_manipulation_functions.py::test_Cast_21[from-uint64-to-int4]  # NOT_IMPLEMENTED
+tests/test_manipulation_functions.py::test_Cast_21[from-bool-to-uint4]  # NOT_IMPLEMENTED
+tests/test_manipulation_functions.py::test_Cast_21[from-bool-to-int4]  # NOT_IMPLEMENTED
+tests/test_manipulation_functions.py::test_Cast_21[from-<U0-to-uint4]  # NOT_IMPLEMENTED
+tests/test_manipulation_functions.py::test_Cast_21[from-<U0-to-int4]  # NOT_IMPLEMENTED
+tests/test_manipulation_functions.py::test_Cast_21[from-bfloat16-to-uint4]  # NOT_IMPLEMENTED
+tests/test_manipulation_functions.py::test_Cast_21[from-bfloat16-to-int4]  # NOT_IMPLEMENTED
+tests/test_manipulation_functions.py::test_Cast_21[from-float8_e4m3fn-to-uint4]  # NOT_IMPLEMENTED
+tests/test_manipulation_functions.py::test_Cast_21[from-float8_e4m3fn-to-int4]  # NOT_IMPLEMENTED
+tests/test_manipulation_functions.py::test_Cast_21[from-float8_e4m3fnuz-to-uint4]  # NOT_IMPLEMENTED
+tests/test_manipulation_functions.py::test_Cast_21[from-float8_e4m3fnuz-to-int4]  # NOT_IMPLEMENTED
+tests/test_manipulation_functions.py::test_Cast_21[from-float8_e5m2-to-uint4]  # NOT_IMPLEMENTED
+tests/test_manipulation_functions.py::test_Cast_21[from-float8_e5m2-to-int4]  # NOT_IMPLEMENTED
+tests/test_manipulation_functions.py::test_Cast_21[from-float8_e5m2fnuz-to-uint4]  # NOT_IMPLEMENTED
+tests/test_manipulation_functions.py::test_Cast_21[from-float8_e5m2fnuz-to-int4]  # NOT_IMPLEMENTED
+tests/test_manipulation_functions.py::test_Cast_21[from-uint4-to-uint4]  # NOT_IMPLEMENTED
+tests/test_manipulation_functions.py::test_Cast_21[from-uint4-to-int4]  # NOT_IMPLEMENTED
+tests/test_manipulation_functions.py::test_Cast_21[from-int4-to-uint4]  # NOT_IMPLEMENTED
+tests/test_manipulation_functions.py::test_Cast_21[from-int4-to-int4]  # NOT_IMPLEMENTED
+tests/test_manipulation_functions.py::test_Reshape_21[v21-uint4]  # NOT_IMPLEMENTED
+tests/test_manipulation_functions.py::test_Reshape_21[v21-int4]  # NOT_IMPLEMENTED
+tests/test_manipulation_functions.py::test_Expand_13[v17-bfloat16]  # NOT_IMPLEMENTED
+tests/test_manipulation_functions.py::test_Tile_13[v17-bfloat16]  # NOT_IMPLEMENTED
+tests/test_manipulation_functions.py::test_Pad_21[v21-bfloat16]  # NOT_IMPLEMENTED
+tests/test_manipulation_functions.py::test_Pad_21[v21-float8_e4m3fn]  # NOT_IMPLEMENTED
+tests/test_manipulation_functions.py::test_Pad_21[v21-float8_e4m3fnuz]  # NOT_IMPLEMENTED
+tests/test_manipulation_functions.py::test_Pad_21[v21-float8_e5m2]  # NOT_IMPLEMENTED
+tests/test_manipulation_functions.py::test_Pad_21[v21-float8_e5m2fnuz]  # NOT_IMPLEMENTED
+tests/test_manipulation_functions.py::test_Pad_21[v21-uint4]  # NOT_IMPLEMENTED
+tests/test_manipulation_functions.py::test_Pad_21[v21-int4]  # NOT_IMPLEMENTED
+tests/test_manipulation_functions.py::test_Trilu_14[v17-bfloat16]  # NOT_IMPLEMENTED
+tests/test_manipulation_functions.py::test_DepthToSpace_13[v17-bfloat16]  # NOT_IMPLEMENTED
+tests/test_manipulation_functions.py::test_SpaceToDepth_13[v17-bfloat16]  # NOT_IMPLEMENTED
+tests/test_searching.py::test_ArgMax_13[v17-bfloat16]  # NOT_IMPLEMENTED
+tests/test_searching.py::test_ArgMin_13[v17-bfloat16]  # NOT_IMPLEMENTED
+tests/test_searching.py::test_Where_16[v17-bfloat16]  # NOT_IMPLEMENTED
+tests/test_statistical.py::test_CumSum_14[axis-dtype-int32-bfloat16]  # NOT_IMPLEMENTED
+tests/test_statistical.py::test_CumSum_14[axis-dtype-int64-bfloat16]  # NOT_IMPLEMENTED
+tests/test_statistical.py::test_ReduceL1_18[v18-bfloat16]  # NOT_IMPLEMENTED
+tests/test_statistical.py::test_ReduceL2_18[v18-bfloat16]  # NOT_IMPLEMENTED
+tests/test_statistical.py::test_ReduceLogSum_18[v18-bfloat16]  # NOT_IMPLEMENTED
+tests/test_statistical.py::test_ReduceLogSumExp_18[v18-bfloat16]  # ORT overflows to inf without max-subtraction
+tests/test_statistical.py::test_ReduceMax_18[v18-bfloat16]  # NOT_IMPLEMENTED
+tests/test_statistical.py::test_ReduceMax_20[v20-bfloat16]  # NOT_IMPLEMENTED
+tests/test_statistical.py::test_ReduceMean_18[v18-bfloat16]  # NOT_IMPLEMENTED
+tests/test_statistical.py::test_ReduceMin_18[v18-bfloat16]  # NOT_IMPLEMENTED
+tests/test_statistical.py::test_ReduceMin_20[v20-bfloat16]  # NOT_IMPLEMENTED
+tests/test_statistical.py::test_ReduceProd_18[v18-bfloat16]  # NOT_IMPLEMENTED
+tests/test_statistical.py::test_ReduceSum_13[v17-bfloat16]  # NOT_IMPLEMENTED
+tests/test_statistical.py::test_ReduceSumSquare_18[v18-bfloat16]  # NOT_IMPLEMENTED
+tests/test_statistical.py::test_Max_13[v17-bfloat16]  # NOT_IMPLEMENTED
+tests/test_statistical.py::test_Min_13[v17-bfloat16]  # NOT_IMPLEMENTED
+tests/test_statistical.py::test_Sum_13[v17-bfloat16]  # NOT_IMPLEMENTED

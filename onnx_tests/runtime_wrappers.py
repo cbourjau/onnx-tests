@@ -64,7 +64,7 @@ def run_reference(model: onnx.ModelProto) -> dict[str, np.ndarray]:
     The model must not require any inputs. Instead, any values required for the
     computation are serialized as constants in the model itself.
     """
-    sess = ReferenceEvaluator(model, optimized=False)
+    sess = ReferenceEvaluator(model)
     result_list = sess.run(None, {})
     if not isinstance(result_list, list):
         raise TypeError(

@@ -21,7 +21,9 @@ def test_MatMul_13(data: st.DataObject, op, dtype):  # noqa
     state = data.draw(cases.matmul(dtype, op))
     model = state.build_model()
 
-    expected = np.matmul(*state.inputs)  # type: ignore
+    # numpy promotes ml_dtypes dtypes (e.g. bfloat16) to float32 for matmul;
+    # per the spec, the output type is the input type, so cast back.
+    expected = np.matmul(*state.inputs).astype(state.inputs[0].dtype)  # type: ignore
     (candidate,) = run_candidate(model).values()
 
     assert_allclose(candidate, expected)

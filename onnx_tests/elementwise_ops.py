@@ -69,7 +69,9 @@ def clip(draw: st.DrawFn, dtype: np.dtype, op: ModuleType) -> TestCaseDraw:
     if isinstance(min, np.ndarray) and np.isnan(min):
         min_value = None
     else:
-        min_value = None if min is None else min[()]
+        # .item() converts to Python int/float; hypothesis requires such native
+        # bounds and ml_dtypes scalars (e.g. bfloat16) are not numbers.Real.
+        min_value = None if min is None else min[()].item()
     max = draw(
         st.one_of(
             st.none(),
