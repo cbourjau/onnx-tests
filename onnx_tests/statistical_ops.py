@@ -1,6 +1,9 @@
+import math
 from collections.abc import Callable
 from types import ModuleType
+from typing import Any
 
+import ml_dtypes
 import numpy as np
 from hypothesis import strategies as st
 from hypothesis.extra import numpy as hyn
@@ -79,20 +82,68 @@ def reduce_sum_square(draw: st.DrawFn, dtype: np.dtype, op: ModuleType) -> TestC
     return draw(_reduce(dtype, op.reduce_sum_square))
 
 
+def _safe_bound(dtype: np.dtype, op_name: str, group_size: int) -> int | float | None:
+    """Largest element magnitude such that the reduction cannot overflow.
+
+    Overflow behavior of integer reductions is unspecified in the ONNX spec and
+    implementations disagree (some saturate, some wrap); bounding the inputs keeps the
+    generated test cases within the defined regime. ``group_size`` is the number of
+    elements each output element aggregates.
+    """
+    if op_name in {"reduce_sum", "reduce_l1", "reduce_mean"}:
+        if dtype.kind in "iu":
+            return int(np.iinfo(dtype).max) // group_size
+        return None
+    if op_name in {"reduce_l2", "reduce_sum_square"}:
+        # sum of squares of ``group_size`` elements must stay in range
+        if dtype.kind in "iu":
+            return math.isqrt(int(np.iinfo(dtype).max) // group_size)
+        if h._is_float_dtype(dtype):
+            info = ml_dtypes.finfo(dtype) if h._is_ml_dtype(dtype) else np.finfo(dtype)
+            # hypothesis requires bounds exactly representable in the target
+            # dtype, so cast into it; the margin exceeds half an ulp such that
+            # rounding cannot push the sum of squares above the dtype maximum
+            eps = float(info.eps)
+            raw = math.sqrt(info.max / group_size) * (1 - 4 * eps)
+            return float(dtype.type(raw))
+        return None
+    if op_name == "reduce_prod":
+        if dtype.kind in "iu":
+            return h._int_root(int(np.iinfo(dtype).max), group_size)
+        return None
+    return None
+
+
 @st.composite
 def _reduce(draw: st.DrawFn, dtype: np.dtype, spox_fun: Callable) -> TestCaseDraw:
     # TODO: onnxruntime fails badly for 0-rank and 0-sized inputs
     # array = data.draw(h.arrays(dtype, shape=hyn.array_shapes(min_dims=0, min_side=0)))
 
-    data = draw(h.arrays(dtype, shape=hyn.array_shapes(min_dims=1, min_side=1)))
+    shape = draw(hyn.array_shapes(min_dims=1, min_side=1))
     axes = []
-    for axis in range(data.ndim):
-        maybe_axis = draw(st.sampled_from([None, axis, axis - data.ndim]))
+    for axis in range(len(shape)):
+        maybe_axis = draw(st.sampled_from([None, axis, axis - len(shape)]))
         if maybe_axis is not None:
             axes.append(maybe_axis)
 
     rand = draw(st.randoms())
     rand.shuffle(axes)
+
+    # Number of elements aggregated into each output element. Without axes the
+    # reduction may cover the whole array (noop_with_empty_axes=0), so be
+    # conservative in that case.
+    reduced_dims = {axis % len(shape) for axis in axes}
+    group_size = (
+        math.prod(shape[d] for d in reduced_dims) if reduced_dims else math.prod(shape)
+    )
+
+    bound = _safe_bound(dtype, spox_fun.__name__, group_size)
+    value_kwargs: dict[str, Any] = {}
+    if bound is not None:
+        # unsigned dtypes cannot represent negative bounds
+        lower = 0 if dtype.kind == "u" else -bound
+        value_kwargs = {"min_value": lower, "max_value": bound}
+    data = draw(h.arrays(dtype, shape=shape, **value_kwargs))
 
     return TestCaseDraw(
         inputs={

@@ -1,3 +1,4 @@
+import math
 from collections.abc import Callable
 from typing import Any
 
@@ -32,6 +33,20 @@ def _is_float_dtype(dtype: np.dtype) -> bool:
         return True
     except ValueError:
         return False
+
+
+def _int_root(max_: int, n: int) -> int:
+    """Largest non-negative ``b`` with ``b**n <= max_``."""
+    if n <= 1:
+        return max_
+    if n == 2:
+        return math.isqrt(max_)
+    b = int(round(max_ ** (1.0 / n)))
+    while b**n > max_:
+        b -= 1
+    while (b + 1) ** n <= max_:
+        b += 1
+    return b
 
 
 def arrays(
