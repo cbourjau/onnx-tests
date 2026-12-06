@@ -317,6 +317,7 @@ tests/test_elementwise.py::test_Pow_13[int8-int32]  # NOT_IMPLEMENTED
 tests/test_elementwise.py::test_Pow_13[int8-int64]  # NOT_IMPLEMENTED
 tests/test_elementwise.py::test_Pow_13[int16-int32]  # NOT_IMPLEMENTED
 tests/test_elementwise.py::test_Pow_13[int16-int64]  # NOT_IMPLEMENTED
+tests/test_elementwise.py::test_Pow_13[int64-int64]  # ORT on Windows computes int64 Pow via a float64 intermediate and overflows
 
 # NonZero: ORT has not implemented for several dtypes
 tests/test_manipulation_functions.py::test_NonZero_13[v17-uint16] # ORT has not implemented NonZero for uint16
