@@ -168,6 +168,7 @@ tests/test_statistical.py::test_ReduceL1_18[v18-uint64] # ORT has not implemente
 # ReduceL2: ORT not implemented or disagrees
 tests/test_statistical.py::test_ReduceL2_18[v18-uint32] # ORT has not implemented ReduceL2 for uint32
 tests/test_statistical.py::test_ReduceL2_18[v18-uint64] # ORT has not implemented ReduceL2 for uint64
+tests/test_statistical.py::test_ReduceL2_18[v18-float16] # ORT on macOS accumulates float16 more precisely than reference; exceeds rtol
 
 # ReduceLogSum: ORT not implemented or disagrees (uint32/uint64/int32/int64 covered by xfails-reference.txt)
 tests/test_statistical.py::test_ReduceLogSum_18[v18-float16] # ORT ReduceLogSum disagrees with reference
@@ -195,6 +196,7 @@ tests/test_statistical.py::test_ReduceMean_18[v18-uint64] # ORT has not implemen
 tests/test_statistical.py::test_ReduceMean_18[v18-float32] # ORT ReduceMean disagrees with reference
 tests/test_statistical.py::test_ReduceMean_18[v18-float64] # ORT ReduceMean disagrees with reference
 tests/test_statistical.py::test_ReduceMean_18[v18-int64] # ORT ReduceMean is inexact for large int64 inputs
+tests/test_statistical.py::test_ReduceMean_18[v18-float16] # ORT on macOS accumulates float16 more precisely than reference; exceeds rtol
 
 # ReduceMin: ORT not implemented or NaN handling differs
 tests/test_statistical.py::test_ReduceMin_18[v18-uint32] # ORT has not implemented ReduceMin for uint32
