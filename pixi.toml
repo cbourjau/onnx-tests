@@ -17,6 +17,7 @@ env = { "RUN_CANDIDATE" = "onnx_tests.runtime_wrappers.run_ort" }
 
 [dependencies]
 hypothesis = ">=6.130.4"
+ml_dtypes = ">=0.5"
 mypy = ">=1.15.0"
 ndonnx = ">=0.10.1"
 numpy = ">=2.2.4"
@@ -29,6 +30,7 @@ ruff = ">=0.11.3"
 setuptools = ">=61"
 setuptools-scm = "*"
 spox = ">=0.16"
+pytest-xdist = ">=3.8.0,<4"
 
 [feature.lint.dependencies]
 pre-commit = "*"

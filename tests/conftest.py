@@ -5,6 +5,7 @@ from typing import Any
 
 import pytest
 import spox._future
+from hypothesis import settings
 from onnx.defs import OpSchema, get_all_schemas_with_history
 
 
@@ -21,8 +22,8 @@ def disable_spox_value_prop():
 def _parse_xfails_file(path: Path) -> list[tuple[str, str]]:
     """Parse an xfails file into (pattern, reason) tuples.
 
-    Lines starting with ``#`` and blank lines are ignored. A pattern
-    may be followed by `` # reason`` to provide a reason for the xfail.
+    Lines starting with ``#`` and blank lines are ignored. A pattern may be followed by
+    `` # reason`` to provide a reason for the xfail.
     """
     if not path.is_file():
         return []
@@ -48,12 +49,22 @@ def pytest_addoption(parser):
         default=False,
         help="Create a report for the test coverage of the ONNX standard",
     )
+
+    parser.addoption(
+        "--hypothesis-max-examples",
+        action="store",
+        default=100,
+        type=int,
+        help="set the Hypothesis max_examples setting",
+    )
+
     parser.addoption(
         "--xfails-file",
         action="append",
         default=[],
         help="Path to a file with patterns of tests to mark as xfail (use * as wildcard). Can be passed multiple times.",
     )
+
     parser.addoption(
         "--skips-file",
         action="append",
@@ -62,11 +73,27 @@ def pytest_addoption(parser):
     )
 
 
+def pytest_configure(config: pytest.Config):
+    # Hypothesis
+    settings.register_profile(
+        "onnx-tests",
+        max_examples=config.getoption("--hypothesis-max-examples"),
+        deadline=None,
+    )
+    settings.load_profile("onnx-tests")
+
+
 def _apply_marker_from_files(config, items, option, marker_factory):
-    """Apply a pytest marker to tests matching patterns from files."""
+    """Apply a pytest marker to tests matching patterns from files.
+
+    Note that a warning is raised when xfailing a test in the ort and reference xfail
+    files.
+    """
     patterns: list[tuple[str, str]] = []
+    paths = []
     for path in config.getoption(option):
         patterns.extend(_parse_xfails_file(Path(path)))
+        paths.append(path)
 
     if not patterns:
         return
@@ -79,8 +106,11 @@ def _apply_marker_from_files(config, items, option, marker_factory):
                 item.add_marker(marker_factory(reason))
                 matched.add(pattern)
                 break
+
     for pattern in sorted({p for p, _ in patterns} - matched):
-        warnings.warn(f"{option} pattern did not match any test: {pattern!r}")
+        warnings.warn(
+            f"'{option}' pattern from `{paths}` did not match any test: {pattern!r}"
+        )
 
 
 def pytest_collection_modifyitems(session, config, items):
@@ -127,6 +157,8 @@ def create_report(coverage: dict[str, list[int]]):
                     return f"{base_url}/Operators.md#{opname}"
                 elif domain == "ai.onnx.ml":
                     return f"{base_url}/Operators-ml.md#aionnxml{opname.lower()}"
+                elif domain == "ai.onnx.preview":
+                    return f"{base_url}/Operators.md#aionnxpreview{opname.lower()}"
                 elif domain == "ai.onnx.preview.training":
                     return f"{base_url}/Operators-ml.md#aionnxpreviewtraining{opname.lower()}"
                 raise NotImplementedError(f"unexpected domain: `{domain}`")

@@ -1,4 +1,12 @@
+import numpy as np
+import pytest
+import spox.opset.ai.onnx.v17 as op17
+from hypothesis import given
+from hypothesis import strategies as st
+
 from onnx_tests import elementwise_ops
+from onnx_tests import helpers as h
+from onnx_tests.config import run_candidate
 
 from .utils import make_test as make_test
 
@@ -19,8 +27,7 @@ make_test("Greater", 13, elementwise_ops.greater, globals())
 make_test("GreaterOrEqual", 16, elementwise_ops.greater_or_equal, globals())
 make_test("Less", 13, elementwise_ops.less, globals())
 make_test("LessOrEqual", 16, elementwise_ops.less_or_equal, globals())
-make_test("Max", 13, elementwise_ops.max, globals())
-make_test("Min", 13, elementwise_ops.min, globals())
+make_test("PRelu", 16, elementwise_ops.prelu, globals())
 make_test("Mod", 13, elementwise_ops.mod, globals())
 make_test("Mul", 14, elementwise_ops.mul, globals())
 make_test("Or", 7, elementwise_ops.or_, globals())
@@ -76,3 +83,21 @@ make_test("Softsign", 1, elementwise_ops.softsign, globals())
 make_test("Gelu", 20, elementwise_ops.gelu, globals())
 make_test("ThresholdedRelu", 10, elementwise_ops.thresholded_relu, globals())
 make_test("Shrink", 9, elementwise_ops.shrink, globals())
+
+
+@given(data=st.data())
+@pytest.mark.parametrize(
+    "dtype_x", h.SCHEMAS["ai.onnx"]["Pow"][15].dtype_constraints["T"], ids=str
+)
+@pytest.mark.parametrize(
+    "dtype_y", h.SCHEMAS["ai.onnx"]["Pow"][15].dtype_constraints["T1"], ids=str
+)
+def test_Pow_13(data: st.DataObject, dtype_x: str, dtype_y: str):  # noqa
+    # Pow requires special care due to the two interdependent data types
+    state = data.draw(elementwise_ops.pow(np.dtype(dtype_x), np.dtype(dtype_y), op17))
+    model = state.build_model()
+
+    (expected,) = h.run_reference(model).values()
+    (candidate,) = run_candidate(model).values()
+
+    h.assert_allclose(candidate, expected)

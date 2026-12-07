@@ -46,6 +46,7 @@
 - [Attention](https://github.com/onnx/onnx/blob/main/docs/Operators.md#Attention)
   - [ ] 23
   - [ ] 24
+  - [ ] 25
 - [AveragePool](https://github.com/onnx/onnx/blob/main/docs/Operators.md#AveragePool)
   - [ ] 1
   - [ ] 7
@@ -67,6 +68,7 @@
   - [ ] 26
 - [BitShift](https://github.com/onnx/onnx/blob/main/docs/Operators.md#BitShift)
   - [x] 11
+  - [ ] 28
 - [BitwiseAnd](https://github.com/onnx/onnx/blob/main/docs/Operators.md#BitwiseAnd)
   - [x] 18
 - [BitwiseNot](https://github.com/onnx/onnx/blob/main/docs/Operators.md#BitwiseNot)
@@ -87,6 +89,7 @@
   - [ ] 23
   - [ ] 24
   - [ ] 25
+  - [ ] 28
 - [CastLike](https://github.com/onnx/onnx/blob/main/docs/Operators.md#CastLike)
   - [ ] 15
   - [ ] 19
@@ -94,12 +97,15 @@
   - [ ] 23
   - [ ] 24
   - [ ] 25
+- [CausalConvWithState](https://github.com/onnx/onnx/blob/main/docs/Operators.md#CausalConvWithState)
+  - [ ] 27
 - [Ceil](https://github.com/onnx/onnx/blob/main/docs/Operators.md#Ceil)
   - [ ] 1
   - [ ] 6
   - [x] 13
 - [Celu](https://github.com/onnx/onnx/blob/main/docs/Operators.md#Celu)
   - [x] 12
+  - [ ] 28
 - [CenterCropPad](https://github.com/onnx/onnx/blob/main/docs/Operators.md#CenterCropPad)
   - [ ] 18
 - [Clip](https://github.com/onnx/onnx/blob/main/docs/Operators.md#Clip)
@@ -113,6 +119,7 @@
 - [Compress](https://github.com/onnx/onnx/blob/main/docs/Operators.md#Compress)
   - [ ] 9
   - [x] 11
+  - [ ] 28
 - [Concat](https://github.com/onnx/onnx/blob/main/docs/Operators.md#Concat)
   - [ ] 1
   - [ ] 4
@@ -134,7 +141,7 @@
 - [ConstantOfShape](https://github.com/onnx/onnx/blob/main/docs/Operators.md#ConstantOfShape)
   - [ ] 9
   - [ ] 20
-  - [ ] 21
+  - [x] 21
   - [ ] 23
   - [ ] 24
   - [ ] 25
@@ -168,7 +175,8 @@
 - [DepthToSpace](https://github.com/onnx/onnx/blob/main/docs/Operators.md#DepthToSpace)
   - [ ] 1
   - [ ] 11
-  - [ ] 13
+  - [x] 13
+  - [ ] 28
 - [DequantizeLinear](https://github.com/onnx/onnx/blob/main/docs/Operators.md#DequantizeLinear)
   - [ ] 10
   - [ ] 13
@@ -177,6 +185,7 @@
   - [ ] 23
   - [ ] 24
   - [ ] 25
+  - [ ] 28
 - [Det](https://github.com/onnx/onnx/blob/main/docs/Operators.md#Det)
   - [ ] 11
   - [x] 22
@@ -198,6 +207,7 @@
   - [ ] 11
 - [Einsum](https://github.com/onnx/onnx/blob/main/docs/Operators.md#Einsum)
   - [x] 12
+  - [ ] 28
 - [Elu](https://github.com/onnx/onnx/blob/main/docs/Operators.md#Elu)
   - [ ] 1
   - [x] 6
@@ -217,9 +227,9 @@
   - [x] 13
 - [Expand](https://github.com/onnx/onnx/blob/main/docs/Operators.md#Expand)
   - [ ] 8
-  - [ ] 13
+  - [x] 13
 - [EyeLike](https://github.com/onnx/onnx/blob/main/docs/Operators.md#EyeLike)
-  - [ ] 9
+  - [x] 9
   - [ ] 22
 - [Flatten](https://github.com/onnx/onnx/blob/main/docs/Operators.md#Flatten)
   - [ ] 1
@@ -243,10 +253,10 @@
 - [Gather](https://github.com/onnx/onnx/blob/main/docs/Operators.md#Gather)
   - [ ] 1
   - [ ] 11
-  - [ ] 13
+  - [x] 13
 - [GatherElements](https://github.com/onnx/onnx/blob/main/docs/Operators.md#GatherElements)
   - [ ] 11
-  - [ ] 13
+  - [x] 13
 - [GatherND](https://github.com/onnx/onnx/blob/main/docs/Operators.md#GatherND)
   - [ ] 11
   - [ ] 12
@@ -355,6 +365,8 @@
 - [LessOrEqual](https://github.com/onnx/onnx/blob/main/docs/Operators.md#LessOrEqual)
   - [ ] 12
   - [x] 16
+- [LinearAttention](https://github.com/onnx/onnx/blob/main/docs/Operators.md#LinearAttention)
+  - [ ] 27
 - [Log](https://github.com/onnx/onnx/blob/main/docs/Operators.md#Log)
   - [ ] 1
   - [ ] 6
@@ -412,7 +424,7 @@
   - [ ] 1
   - [ ] 6
   - [ ] 8
-  - [ ] 13
+  - [x] 13
 - [MeanVarianceNormalization](https://github.com/onnx/onnx/blob/main/docs/Operators.md#MeanVarianceNormalization)
   - [ ] 9
   - [ ] 13
@@ -430,6 +442,7 @@
 - [Mod](https://github.com/onnx/onnx/blob/main/docs/Operators.md#Mod)
   - [ ] 10
   - [x] 13
+  - [ ] 28
 - [Mul](https://github.com/onnx/onnx/blob/main/docs/Operators.md#Mul)
   - [ ] 1
   - [ ] 6
@@ -452,20 +465,24 @@
   - [ ] 11
 - [NonZero](https://github.com/onnx/onnx/blob/main/docs/Operators.md#NonZero)
   - [ ] 9
-  - [ ] 13
+  - [x] 13
 - [Not](https://github.com/onnx/onnx/blob/main/docs/Operators.md#Not)
   - [x] 1
 - [OneHot](https://github.com/onnx/onnx/blob/main/docs/Operators.md#OneHot)
   - [ ] 9
   - [ ] 11
+  - [ ] 28
 - [Optional](https://github.com/onnx/onnx/blob/main/docs/Operators.md#Optional)
   - [ ] 15
+  - [ ] 28
 - [OptionalGetElement](https://github.com/onnx/onnx/blob/main/docs/Operators.md#OptionalGetElement)
   - [ ] 15
   - [ ] 18
+  - [ ] 28
 - [OptionalHasElement](https://github.com/onnx/onnx/blob/main/docs/Operators.md#OptionalHasElement)
   - [ ] 15
   - [ ] 18
+  - [ ] 28
 - [Or](https://github.com/onnx/onnx/blob/main/docs/Operators.md#Or)
   - [ ] 1
   - [x] 7
@@ -474,7 +491,7 @@
   - [ ] 6
   - [ ] 7
   - [ ] 9
-  - [ ] 16
+  - [x] 16
 - [Pad](https://github.com/onnx/onnx/blob/main/docs/Operators.md#Pad)
   - [ ] 1
   - [ ] 2
@@ -482,7 +499,7 @@
   - [ ] 13
   - [ ] 18
   - [ ] 19
-  - [ ] 21
+  - [x] 21
   - [ ] 23
   - [ ] 24
   - [ ] 25
@@ -490,7 +507,7 @@
   - [ ] 1
   - [ ] 7
   - [ ] 12
-  - [ ] 13
+  - [x] 13
   - [ ] 15
 - [QLinearConv](https://github.com/onnx/onnx/blob/main/docs/Operators.md#QLinearConv)
   - [ ] 10
@@ -505,6 +522,7 @@
   - [ ] 23
   - [ ] 24
   - [ ] 25
+  - [ ] 28
 - [RMSNormalization](https://github.com/onnx/onnx/blob/main/docs/Operators.md#RMSNormalization)
   - [ ] 23
 - [RNN](https://github.com/onnx/onnx/blob/main/docs/Operators.md#RNN)
@@ -526,6 +544,8 @@
   - [ ] 22
 - [Range](https://github.com/onnx/onnx/blob/main/docs/Operators.md#Range)
   - [x] 11
+  - [ ] 11
+  - [ ] 27
 - [Reciprocal](https://github.com/onnx/onnx/blob/main/docs/Operators.md#Reciprocal)
   - [ ] 1
   - [ ] 6
@@ -545,11 +565,13 @@
   - [ ] 11
   - [ ] 13
   - [x] 18
+  - [ ] 28
 - [ReduceLogSumExp](https://github.com/onnx/onnx/blob/main/docs/Operators.md#ReduceLogSumExp)
   - [ ] 1
   - [ ] 11
   - [ ] 13
   - [x] 18
+  - [ ] 28
 - [ReduceMax](https://github.com/onnx/onnx/blob/main/docs/Operators.md#ReduceMax)
   - [ ] 1
   - [ ] 11
@@ -608,6 +630,7 @@
   - [ ] 19
 - [ReverseSequence](https://github.com/onnx/onnx/blob/main/docs/Operators.md#ReverseSequence)
   - [ ] 10
+  - [ ] 28
 - [RoiAlign](https://github.com/onnx/onnx/blob/main/docs/Operators.md#RoiAlign)
   - [ ] 10
   - [ ] 16
@@ -712,13 +735,14 @@
   - [ ] 22
 - [SpaceToDepth](https://github.com/onnx/onnx/blob/main/docs/Operators.md#SpaceToDepth)
   - [ ] 1
-  - [ ] 13
+  - [x] 13
+  - [ ] 28
 - [Split](https://github.com/onnx/onnx/blob/main/docs/Operators.md#Split)
   - [ ] 1
   - [ ] 2
   - [ ] 11
   - [ ] 13
-  - [ ] 18
+  - [x] 18
 - [SplitToSequence](https://github.com/onnx/onnx/blob/main/docs/Operators.md#SplitToSequence)
   - [ ] 11
   - [ ] 24
@@ -750,7 +774,9 @@
   - [ ] 1
   - [ ] 6
   - [ ] 8
-  - [ ] 13
+  - [x] 13
+- [SwiGLU](https://github.com/onnx/onnx/blob/main/docs/Operators.md#SwiGLU)
+  - [ ] 28
 - [Swish](https://github.com/onnx/onnx/blob/main/docs/Operators.md#Swish)
   - [ ] 24
 - [Tan](https://github.com/onnx/onnx/blob/main/docs/Operators.md#Tan)
@@ -770,7 +796,7 @@
 - [Tile](https://github.com/onnx/onnx/blob/main/docs/Operators.md#Tile)
   - [ ] 1
   - [ ] 6
-  - [ ] 13
+  - [x] 13
 - [TopK](https://github.com/onnx/onnx/blob/main/docs/Operators.md#TopK)
   - [ ] 1
   - [ ] 10
@@ -784,9 +810,10 @@
   - [ ] 24
   - [ ] 25
 - [Trilu](https://github.com/onnx/onnx/blob/main/docs/Operators.md#Trilu)
-  - [ ] 14
+  - [x] 14
 - [Unique](https://github.com/onnx/onnx/blob/main/docs/Operators.md#Unique)
   - [x] 11
+  - [ ] 28
 - [Unsqueeze](https://github.com/onnx/onnx/blob/main/docs/Operators.md#Unsqueeze)
   - [ ] 1
   - [ ] 11
@@ -852,6 +879,11 @@
   - [ ] 3
   - [ ] 5
 - [ZipMap](https://github.com/onnx/onnx/blob/main/docs/Operators-ml.md#aionnxmlzipmap)
+  - [ ] 1
+
+# ai.onnx.preview
+
+- [FlexAttention](https://github.com/onnx/onnx/blob/main/docs/Operators.md#aionnxpreviewflexattention)
   - [ ] 1
 
 # ai.onnx.preview.training

@@ -10,12 +10,6 @@ tests/test_conv.py::test_Conv_11[*] # ORT shape mismatch and no dilation+SAME_UP
 # ConvInteger: ORT no per-channel quantization and no dilation+SAME_UPPER support
 tests/test_conv.py::test_ConvInteger_10[*] # ORT no per-channel quantization and no dilation+SAME_UPPER support
 
-# Celu: ORT disagrees with reference
-tests/test_elementwise.py::test_Celu_12[v17-float32] # ORT Celu disagrees with reference
-
-# BitShift: ORT has not implemented for uint16
-tests/test_elementwise.py::test_BitShift_11[v17-uint16] # ORT has not implemented BitShift for uint16
-
 # Clip: ORT has not implemented Where for int16/uint16
 tests/test_elementwise.py::test_Clip_13[v17-int16] # ORT has not implemented Where for int16
 tests/test_elementwise.py::test_Clip_13[v17-uint16] # ORT has not implemented Where for uint16
@@ -25,10 +19,10 @@ tests/test_elementwise.py::test_Clip_13[v17-float64] # ORT Clip disagrees with r
 
 
 # Max/Min: ORT has not implemented for int16/uint16
-tests/test_elementwise.py::test_Max_13[v17-int16] # ORT has not implemented Max for int16
-tests/test_elementwise.py::test_Max_13[v17-uint16] # ORT has not implemented Max for uint16
-tests/test_elementwise.py::test_Min_13[v17-int16] # ORT has not implemented Min for int16
-tests/test_elementwise.py::test_Min_13[v17-uint16] # ORT has not implemented Min for uint16
+tests/test_statistical.py::test_Max_13[v17-int16] # ORT has not implemented Max for int16
+tests/test_statistical.py::test_Max_13[v17-uint16] # ORT has not implemented Max for uint16
+tests/test_statistical.py::test_Min_13[v17-int16] # ORT has not implemented Min for int16
+tests/test_statistical.py::test_Min_13[v17-uint16] # ORT has not implemented Min for uint16
 
 # Trig/math ops: ORT has not implemented for float64
 tests/test_elementwise.py::test_Acos_7[v17-float64] # ORT has not implemented Acos for float64
@@ -37,8 +31,9 @@ tests/test_elementwise.py::test_Asin_7[v17-float64] # ORT has not implemented As
 tests/test_elementwise.py::test_Asinh_9[v17-float64] # ORT has not implemented Asinh for float64
 tests/test_elementwise.py::test_Atan_7[v17-float64] # ORT has not implemented Atan for float64
 tests/test_elementwise.py::test_Atanh_9[v17-float64] # ORT has not implemented Atanh for float64
-tests/test_elementwise.py::test_Cos_7[v17-float64] # ORT has not implemented Cos for float64
 tests/test_elementwise.py::test_Cosh_9[v17-float64] # ORT has not implemented Cosh for float64
+tests/test_elementwise.py::test_Erf_13[v17-float16] # ORT Erf disagrees with reference
+tests/test_elementwise.py::test_Erf_13[v17-float32] # ORT Erf disagrees with reference
 tests/test_elementwise.py::test_Erf_13[v17-float64] # ORT has not implemented Erf for float64
 tests/test_elementwise.py::test_HardSigmoid_6[v17-float64] # ORT has not implemented HardSigmoid for float64
 tests/test_elementwise.py::test_HardSwish_14[v17-float64] # ORT has not implemented HardSwish for float64
@@ -55,11 +50,11 @@ tests/test_elementwise.py::test_Hardmax_13[v17-float64] # ORT has not implemente
 # Reciprocal: ORT returns -inf instead of inf for small positive denormals
 tests/test_elementwise.py::test_Reciprocal_13[v17-float32] # ORT Reciprocal sign of inf differs from reference
 
-# Sigmoid: ORT disagrees with reference
-tests/test_elementwise.py::test_Sigmoid_13[v17-float16] # ORT Sigmoid disagrees with reference
-
 # Softmax: ORT disagrees with reference
 tests/test_elementwise.py::test_Softmax_13[v17-float16] # ORT Softmax disagrees with reference
+
+# Celu: ORT disagrees with reference
+tests/test_elementwise.py::test_Celu_12[v17-float32] # ORT Celu disagrees with reference
 
 # Mish: ORT disagrees with reference
 tests/test_elementwise.py::test_Mish_18[v18-float16] # ORT Mish disagrees with reference
@@ -71,9 +66,15 @@ tests/test_elementwise.py::test_Sign_13[v17-float16] # ORT Sign returns 0 for Na
 tests/test_elementwise.py::test_Relu_14[v17-int16] # ORT has not implemented Relu for int16
 tests/test_elementwise.py::test_Relu_14[v17-int64] # ORT has not implemented Relu for int64
 
-# Elu: ORT has not implemented for float16/float64
-tests/test_elementwise.py::test_Elu_6[v17-float16] # ORT has not implemented Elu for float16
+# Elu: ORT has not implemented for float64; float32 precision near zero
 tests/test_elementwise.py::test_Elu_6[v17-float64] # ORT has not implemented Elu for float64
+tests/test_elementwise.py::test_Elu_6[v17-float32] # ORT computes exp(x)-1 (rounds to 0 near zero), reference uses expm1
+tests/test_elementwise.py::test_Sigmoid_13[v17-float16] # ORT Sigmoid float16 precision at tolerance boundary
+
+# Gelu: ORT precision issues and missing kernels for dtypes used internally
+tests/test_elementwise.py::test_Gelu_20[v20-float16] # ORT Gelu float16 precision differs from reference
+tests/test_elementwise.py::test_Gelu_20[v20-float64] # ORT has not implemented Erf for float64 (used by Gelu)
+tests/test_elementwise.py::test_Gelu_20[v20-bfloat16] # ORT has not implemented Sqrt for bfloat16 (used by Gelu)
 
 # Selu: ORT disagrees with reference
 tests/test_elementwise.py::test_Selu_6[v17-float16] # ORT Selu disagrees with reference
@@ -98,6 +99,12 @@ tests/test_elementwise.py::test_Shrink_9[v17-int32] # ORT has not implemented Sh
 tests/test_elementwise.py::test_Shrink_9[v17-int64] # ORT has not implemented Shrink for int64
 tests/test_elementwise.py::test_Shrink_9[v17-float64] # ORT has not implemented Shrink for float64
 
+# PRelu: ORT NaN handling differs, not implemented for uint64
+tests/test_elementwise.py::test_PRelu_16[v17-float16] # ORT PRelu NaN handling differs from reference
+tests/test_elementwise.py::test_PRelu_16[v17-float32] # ORT PRelu NaN handling differs from reference
+tests/test_elementwise.py::test_PRelu_16[v17-float64] # ORT PRelu NaN handling differs from reference
+tests/test_elementwise.py::test_PRelu_16[v17-uint64] # ORT has not implemented PRelu for uint64
+
 # Tanh: ORT disagrees with reference
 tests/test_elementwise.py::test_Tanh_13[v17-float32] # ORT Tanh disagrees with reference
 
@@ -118,14 +125,8 @@ tests/test_linalg.py::test_Einsum_12[v17-float16] # ORT has not implemented Eins
 tests/test_linalg.py::test_Einsum_12[v17-float32] # ORT has not implemented Einsum for float32
 tests/test_linalg.py::test_Einsum_12[v17-float64] # ORT has not implemented Einsum for float64
 
-# MatMul: ORT has not implemented for many dtypes / precision issues
+# MatMul: ORT precision issues
 tests/test_linalg.py::test_MatMul_13[v17-float16] # ORT MatMul precision differs from reference
-tests/test_linalg.py::test_MatMul_13[v17-float32] # ORT has not implemented MatMul for float32 (0-dim)
-tests/test_linalg.py::test_MatMul_13[v17-float64] # ORT has not implemented MatMul for float64
-tests/test_linalg.py::test_MatMul_13[v17-uint32] # ORT has not implemented MatMul for uint32
-tests/test_linalg.py::test_MatMul_13[v17-uint64] # ORT has not implemented MatMul for uint64
-tests/test_linalg.py::test_MatMul_13[v17-int32] # ORT has not implemented MatMul for int32
-tests/test_linalg.py::test_MatMul_13[v17-int64] # ORT has not implemented MatMul for int64
 
 # ArgMax: ORT not implemented for some dtypes / NaN handling differs
 tests/test_searching.py::test_ArgMax_13[v17-uint16] # ORT has not implemented ArgMax for uint16
@@ -150,9 +151,7 @@ tests/test_searching.py::test_ArgMin_13[v17-float64] # ORT ArgMin NaN handling d
 
 # Where: ORT not implemented for some dtypes
 tests/test_searching.py::test_Where_16[v17-uint16] # ORT has not implemented Where for uint16
-tests/test_searching.py::test_Where_16[v17-uint32] # ORT has not implemented Where for uint32
 tests/test_searching.py::test_Where_16[v17-uint64] # ORT has not implemented Where for uint64
-tests/test_searching.py::test_Where_16[v17-int8] # ORT has not implemented Where for int8
 tests/test_searching.py::test_Where_16[v17-int16] # ORT has not implemented Where for int16
 tests/test_searching.py::test_Where_16[v17-bool] # ORT has not implemented Where for bool
 
@@ -169,9 +168,7 @@ tests/test_statistical.py::test_ReduceL1_18[v18-uint64] # ORT has not implemente
 # ReduceL2: ORT not implemented or disagrees
 tests/test_statistical.py::test_ReduceL2_18[v18-uint32] # ORT has not implemented ReduceL2 for uint32
 tests/test_statistical.py::test_ReduceL2_18[v18-uint64] # ORT has not implemented ReduceL2 for uint64
-tests/test_statistical.py::test_ReduceL2_18[v18-int32] # ORT ReduceL2 disagrees with reference
-tests/test_statistical.py::test_ReduceL2_18[v18-int64] # ORT ReduceL2 disagrees with reference
-tests/test_statistical.py::test_ReduceL2_18[v18-float16] # ORT ReduceL2 disagrees with reference
+tests/test_statistical.py::test_ReduceL2_18[v18-float16] # ORT on macOS accumulates float16 more precisely than reference; exceeds rtol
 
 # ReduceLogSum: ORT not implemented or disagrees (uint32/uint64/int32/int64 covered by xfails-reference.txt)
 tests/test_statistical.py::test_ReduceLogSum_18[v18-float16] # ORT ReduceLogSum disagrees with reference
@@ -179,6 +176,7 @@ tests/test_statistical.py::test_ReduceLogSum_18[v18-float64] # ORT ReduceLogSum 
 
 # ReduceLogSumExp: ORT disagrees (uint32/uint64/int32/int64 covered by xfails-reference.txt)
 tests/test_statistical.py::test_ReduceLogSumExp_18[v18-float16] # ORT ReduceLogSumExp disagrees with reference
+tests/test_statistical.py::test_ReduceLogSum_18[v18-float32] # ORT ReduceLogSum disagrees with reference
 
 # ReduceMax: ORT not implemented or NaN handling differs
 tests/test_statistical.py::test_ReduceMax_18[v18-uint32] # ORT has not implemented ReduceMax for uint32
@@ -197,6 +195,8 @@ tests/test_statistical.py::test_ReduceMean_18[v18-uint32] # ORT has not implemen
 tests/test_statistical.py::test_ReduceMean_18[v18-uint64] # ORT has not implemented ReduceMean for uint64
 tests/test_statistical.py::test_ReduceMean_18[v18-float32] # ORT ReduceMean disagrees with reference
 tests/test_statistical.py::test_ReduceMean_18[v18-float64] # ORT ReduceMean disagrees with reference
+tests/test_statistical.py::test_ReduceMean_18[v18-int64] # ORT ReduceMean is inexact for large int64 inputs
+tests/test_statistical.py::test_ReduceMean_18[v18-float16] # ORT on macOS accumulates float16 more precisely than reference; exceeds rtol
 
 # ReduceMin: ORT not implemented or NaN handling differs
 tests/test_statistical.py::test_ReduceMin_18[v18-uint32] # ORT has not implemented ReduceMin for uint32
@@ -227,8 +227,250 @@ tests/test_statistical.py::test_ReduceSum_13[v17-float64] # ORT ReduceSum disagr
 tests/test_statistical.py::test_ReduceSumSquare_18[v18-uint32] # ORT has not implemented ReduceSumSquare for uint32
 tests/test_statistical.py::test_ReduceSumSquare_18[v18-uint64] # ORT has not implemented ReduceSumSquare for uint64
 tests/test_statistical.py::test_ReduceSumSquare_18[v18-float16] # ORT ReduceSumSquare disagrees with reference
-tests/test_statistical.py::test_ReduceSumSquare_18[v18-int32] # ORT ReduceSumSquare disagrees with reference
+tests/test_statistical.py::test_ReduceSumSquare_18[v18-int32] # reference ReduceSumSquare returns int64 for int32 input (spec: output type = input type)
+tests/test_statistical.py::test_Sum_13[v17-float16] # ORT Sum float16 precision differs (catastrophic cancellation)
 
-# Erf:
-tests/test_elementwise.py::test_Erf_13[v17-float16]  # ORT has issues with nan inputs
-tests/test_elementwise.py::test_Erf_13[v17-float32]  # ORT has issues with nan inputs
+# DepthToSpace: ORT has not implemented for several dtypes
+tests/test_manipulation_functions.py::test_DepthToSpace_13[v17-uint16] # ORT has not implemented DepthToSpace for uint16
+tests/test_manipulation_functions.py::test_DepthToSpace_13[v17-uint32] # ORT has not implemented DepthToSpace for uint32
+tests/test_manipulation_functions.py::test_DepthToSpace_13[v17-uint64] # ORT has not implemented DepthToSpace for uint64
+tests/test_manipulation_functions.py::test_DepthToSpace_13[v17-int16] # ORT has not implemented DepthToSpace for int16
+tests/test_manipulation_functions.py::test_DepthToSpace_13[v17-int32] # ORT has not implemented DepthToSpace for int32
+tests/test_manipulation_functions.py::test_DepthToSpace_13[v17-int64] # ORT has not implemented DepthToSpace for int64
+tests/test_manipulation_functions.py::test_DepthToSpace_13[v17-<U0] # ORT has not implemented DepthToSpace for string
+tests/test_manipulation_functions.py::test_DepthToSpace_13[v17-bool] # ORT has not implemented DepthToSpace for bool
+
+# SpaceToDepth: ORT has not implemented for several dtypes
+tests/test_manipulation_functions.py::test_SpaceToDepth_13[v17-uint16] # ORT has not implemented SpaceToDepth for uint16
+tests/test_manipulation_functions.py::test_SpaceToDepth_13[v17-uint32] # ORT has not implemented SpaceToDepth for uint32
+tests/test_manipulation_functions.py::test_SpaceToDepth_13[v17-uint64] # ORT has not implemented SpaceToDepth for uint64
+tests/test_manipulation_functions.py::test_SpaceToDepth_13[v17-int16] # ORT has not implemented SpaceToDepth for int16
+tests/test_manipulation_functions.py::test_SpaceToDepth_13[v17-int32] # ORT has not implemented SpaceToDepth for int32
+tests/test_manipulation_functions.py::test_SpaceToDepth_13[v17-int64] # ORT has not implemented SpaceToDepth for int64
+tests/test_manipulation_functions.py::test_SpaceToDepth_13[v17-<U0] # ORT has not implemented SpaceToDepth for string
+tests/test_manipulation_functions.py::test_SpaceToDepth_13[v17-bool] # ORT has not implemented SpaceToDepth for bool
+
+# Trilu: ORT has not implemented for several dtypes
+tests/test_manipulation_functions.py::test_Trilu_14[v17-uint8] # ORT has not implemented Trilu for uint8
+tests/test_manipulation_functions.py::test_Trilu_14[v17-uint16] # ORT has not implemented Trilu for uint16
+tests/test_manipulation_functions.py::test_Trilu_14[v17-uint32] # ORT has not implemented Trilu for uint32
+tests/test_manipulation_functions.py::test_Trilu_14[v17-uint64] # ORT has not implemented Trilu for uint64
+tests/test_manipulation_functions.py::test_Trilu_14[v17-int8] # ORT has not implemented Trilu for int8
+tests/test_manipulation_functions.py::test_Trilu_14[v17-int16] # ORT has not implemented Trilu for int16
+tests/test_manipulation_functions.py::test_Trilu_14[v17-<U0] # ORT has not implemented Trilu for string
+
+# Pad: ORT has not implemented for some dtypes
+tests/test_manipulation_functions.py::test_Pad_21[v21-uint16] # ORT has not implemented Pad for uint16
+tests/test_manipulation_functions.py::test_Pad_21[v21-int16] # ORT has not implemented Pad for int16
+tests/test_manipulation_functions.py::test_Pad_21[v21-<U0] # ORT has not implemented Pad for string
+
+# Split: ORT rejects splitting a zero-sized dimension
+tests/test_manipulation_functions.py::test_Split_18[*] # ORT rejects splitting a zero-sized dimension
+
+# EyeLike: ORT has not implemented EyeLike for many dtype combinations
+tests/test_creation_functions.py::test_EyeLike_9[*-in-int8] # ORT has not implemented EyeLike for int8 input
+tests/test_creation_functions.py::test_EyeLike_9[*-in-int16] # ORT has not implemented EyeLike for int16 input
+tests/test_creation_functions.py::test_EyeLike_9[*-in-uint8] # ORT has not implemented EyeLike for uint8 input
+tests/test_creation_functions.py::test_EyeLike_9[*-in-uint16] # ORT has not implemented EyeLike for uint16 input
+tests/test_creation_functions.py::test_EyeLike_9[*-in-uint32] # ORT has not implemented EyeLike for uint32 input
+tests/test_creation_functions.py::test_EyeLike_9[*-in-bool] # ORT has not implemented EyeLike for bool input
+tests/test_creation_functions.py::test_EyeLike_9[out-int8-*] # ORT has not implemented EyeLike for int8 output
+tests/test_creation_functions.py::test_EyeLike_9[out-int16-*] # ORT has not implemented EyeLike for int16 output
+tests/test_creation_functions.py::test_EyeLike_9[out-uint8-*] # ORT has not implemented EyeLike for uint8 output
+tests/test_creation_functions.py::test_EyeLike_9[out-uint16-*] # ORT has not implemented EyeLike for uint16 output
+tests/test_creation_functions.py::test_EyeLike_9[out-uint32-*] # ORT has not implemented EyeLike for uint32 output
+tests/test_creation_functions.py::test_EyeLike_9[out-bool-*] # ORT has not implemented EyeLike for bool output
+tests/test_creation_functions.py::test_EyeLike_9[out-float16-in-float32] # ORT has not implemented EyeLike for float16 output with float32 input
+tests/test_creation_functions.py::test_EyeLike_9[out-float16-in-float64] # ORT has not implemented EyeLike for float16 output with float64 input
+tests/test_creation_functions.py::test_EyeLike_9[out-float16-in-int32] # ORT has not implemented EyeLike for float16 output with int32 input
+tests/test_creation_functions.py::test_EyeLike_9[out-float16-in-int64] # ORT has not implemented EyeLike for float16 output with int64 input
+tests/test_creation_functions.py::test_EyeLike_9[out-float16-in-uint64] # ORT has not implemented EyeLike for float16 output with uint64 input
+
+# Pow:
+tests/test_elementwise.py::test_Pow_13[uint8-int32]    # NOT_IMPLEMENTED
+tests/test_elementwise.py::test_Pow_13[uint8-int64]    # NOT_IMPLEMENTED
+tests/test_elementwise.py::test_Pow_13[uint8-float16]  # NOT_IMPLEMENTED
+tests/test_elementwise.py::test_Pow_13[uint8-float32]  # NOT_IMPLEMENTED
+tests/test_elementwise.py::test_Pow_13[uint8-float64]  # NOT_IMPLEMENTED
+tests/test_elementwise.py::test_Pow_13[uint16-int32]   # NOT_IMPLEMENTED
+tests/test_elementwise.py::test_Pow_13[uint16-int64]   # NOT_IMPLEMENTED
+tests/test_elementwise.py::test_Pow_13[uint16-float16]  # NOT_IMPLEMENTED
+tests/test_elementwise.py::test_Pow_13[uint16-float32]  # NOT_IMPLEMENTED
+tests/test_elementwise.py::test_Pow_13[uint16-float64]  # NOT_IMPLEMENTED
+tests/test_elementwise.py::test_Pow_13[uint32-int32]    # NOT_IMPLEMENTED
+tests/test_elementwise.py::test_Pow_13[uint32-int64]    # NOT_IMPLEMENTED
+tests/test_elementwise.py::test_Pow_13[uint32-float16]  # NOT_IMPLEMENTED
+tests/test_elementwise.py::test_Pow_13[uint32-float32]  # NOT_IMPLEMENTED
+tests/test_elementwise.py::test_Pow_13[uint32-float64]  # NOT_IMPLEMENTED
+tests/test_elementwise.py::test_Pow_13[uint64-int32]  # NOT_IMPLEMENTED
+tests/test_elementwise.py::test_Pow_13[uint64-int64]  # NOT_IMPLEMENTED
+tests/test_elementwise.py::test_Pow_13[uint64-float16]  # NOT_IMPLEMENTED
+tests/test_elementwise.py::test_Pow_13[uint64-float32]  # NOT_IMPLEMENTED
+tests/test_elementwise.py::test_Pow_13[uint64-float64]  # NOT_IMPLEMENTED
+tests/test_elementwise.py::test_Pow_13[int8-float16]   # NOT_IMPLEMENTED
+tests/test_elementwise.py::test_Pow_13[int8-float32]  # NOT_IMPLEMENTED
+tests/test_elementwise.py::test_Pow_13[int8-float64]  # NOT_IMPLEMENTED
+tests/test_elementwise.py::test_Pow_13[int16-float16]  # NOT_IMPLEMENTED
+tests/test_elementwise.py::test_Pow_13[int16-float32]  # NOT_IMPLEMENTED
+tests/test_elementwise.py::test_Pow_13[int16-float64]  # NOT_IMPLEMENTED
+tests/test_elementwise.py::test_Pow_13[int8-int32]  # NOT_IMPLEMENTED
+tests/test_elementwise.py::test_Pow_13[int8-int64]  # NOT_IMPLEMENTED
+tests/test_elementwise.py::test_Pow_13[int16-int32]  # NOT_IMPLEMENTED
+tests/test_elementwise.py::test_Pow_13[int16-int64]  # NOT_IMPLEMENTED
+tests/test_elementwise.py::test_Pow_13[int64-int64]  # ORT on Windows computes int64 Pow via a float64 intermediate and overflows
+
+# NonZero: ORT has not implemented for several dtypes
+tests/test_manipulation_functions.py::test_NonZero_13[v17-uint16] # ORT has not implemented NonZero for uint16
+tests/test_manipulation_functions.py::test_NonZero_13[v17-uint32] # ORT has not implemented NonZero for uint32
+tests/test_manipulation_functions.py::test_NonZero_13[v17-uint64] # ORT has not implemented NonZero for uint64
+tests/test_manipulation_functions.py::test_NonZero_13[v17-int8] # ORT has not implemented NonZero for int8
+tests/test_manipulation_functions.py::test_NonZero_13[v17-int16] # ORT has not implemented NonZero for int16
+tests/test_manipulation_functions.py::test_NonZero_13[v17-bfloat16] # ORT has not implemented NonZero for bfloat16
+tests/test_manipulation_functions.py::test_NonZero_13[v17-float64] # ORT has not implemented NonZero for float64
+tests/test_manipulation_functions.py::test_NonZero_13[v17-<U0] # ORT has not implemented NonZero for string
+
+# NonZero: ORT returns shape (1, N) for scalar input, the spec requires (0, N)
+tests/test_manipulation_functions.py::test_NonZero_13[v17-uint8] # ORT scalar input shape (1, N) violates spec (0, N)
+tests/test_manipulation_functions.py::test_NonZero_13[v17-int32] # ORT scalar input shape (1, N) violates spec (0, N)
+tests/test_manipulation_functions.py::test_NonZero_13[v17-int64] # ORT scalar input shape (1, N) violates spec (0, N)
+tests/test_manipulation_functions.py::test_NonZero_13[v17-float16] # ORT scalar input shape (1, N) violates spec (0, N)
+tests/test_manipulation_functions.py::test_NonZero_13[v17-float32] # ORT scalar input shape (1, N) violates spec (0, N)
+tests/test_manipulation_functions.py::test_NonZero_13[v17-bool] # ORT scalar input shape (1, N) violates spec (0, N)
+
+
+# ml_dtypes (bfloat16, float8, int4/uint4, float4): ORT CPU EP has no
+# kernels for most operators on these types.
+tests/test_array_properties.py::test_Size_21[v21-bfloat16]  # NOT_IMPLEMENTED
+tests/test_array_properties.py::test_Size_21[v21-float8_e4m3fn]  # NOT_IMPLEMENTED
+tests/test_array_properties.py::test_Size_21[v21-float8_e4m3fnuz]  # NOT_IMPLEMENTED
+tests/test_array_properties.py::test_Size_21[v21-float8_e5m2]  # NOT_IMPLEMENTED
+tests/test_array_properties.py::test_Size_21[v21-float8_e5m2fnuz]  # NOT_IMPLEMENTED
+tests/test_array_properties.py::test_Size_21[v21-uint4]  # NOT_IMPLEMENTED
+tests/test_array_properties.py::test_Size_21[v21-int4]  # NOT_IMPLEMENTED
+tests/test_creation_functions.py::test_ConstantOfShape_21[v21-uint4]  # NOT_IMPLEMENTED
+tests/test_creation_functions.py::test_ConstantOfShape_21[v21-int4]  # NOT_IMPLEMENTED
+tests/test_creation_functions.py::test_ConstantOfShape_21[v21-float8_e4m3fn]  # ORT ConstantOfShape does not support this data type
+tests/test_creation_functions.py::test_ConstantOfShape_21[v21-float8_e4m3fnuz]  # ORT ConstantOfShape does not support this data type
+tests/test_creation_functions.py::test_ConstantOfShape_21[v21-float8_e5m2]  # ORT ConstantOfShape does not support this data type
+tests/test_creation_functions.py::test_ConstantOfShape_21[v21-float8_e5m2fnuz]  # ORT ConstantOfShape does not support this data type
+tests/test_elementwise.py::test_Add_14[v17-bfloat16]  # NOT_IMPLEMENTED
+tests/test_elementwise.py::test_Clip_13[v17-bfloat16]  # ORT rejects this data type for the operator
+tests/test_elementwise.py::test_Div_14[v17-bfloat16]  # NOT_IMPLEMENTED
+tests/test_elementwise.py::test_Equal_13[v17-bfloat16]  # NOT_IMPLEMENTED
+tests/test_elementwise.py::test_Equal_19[v19-bfloat16]  # NOT_IMPLEMENTED
+tests/test_elementwise.py::test_Greater_13[v17-bfloat16]  # NOT_IMPLEMENTED
+tests/test_elementwise.py::test_GreaterOrEqual_16[v17-bfloat16]  # NOT_IMPLEMENTED
+tests/test_elementwise.py::test_Less_13[v17-bfloat16]  # NOT_IMPLEMENTED
+tests/test_elementwise.py::test_LessOrEqual_16[v17-bfloat16]  # NOT_IMPLEMENTED
+tests/test_elementwise.py::test_PRelu_16[v17-bfloat16]  # NOT_IMPLEMENTED
+tests/test_elementwise.py::test_Mod_13[v17-bfloat16]  # NOT_IMPLEMENTED
+tests/test_elementwise.py::test_Mul_14[v17-bfloat16]  # NOT_IMPLEMENTED
+tests/test_elementwise.py::test_Sub_14[v17-bfloat16]  # NOT_IMPLEMENTED
+tests/test_elementwise.py::test_Abs_13[v17-bfloat16]  # NOT_IMPLEMENTED
+tests/test_elementwise.py::test_Ceil_13[v17-bfloat16]  # NOT_IMPLEMENTED
+tests/test_elementwise.py::test_Erf_13[v17-bfloat16]  # NOT_IMPLEMENTED
+tests/test_elementwise.py::test_Exp_13[v17-bfloat16]  # NOT_IMPLEMENTED
+tests/test_elementwise.py::test_Floor_13[v17-bfloat16]  # NOT_IMPLEMENTED
+tests/test_elementwise.py::test_Hardmax_13[v17-bfloat16]  # NOT_IMPLEMENTED
+tests/test_elementwise.py::test_IsNaN_13[v17-bfloat16]  # NOT_IMPLEMENTED
+tests/test_elementwise.py::test_Log_13[v17-bfloat16]  # NOT_IMPLEMENTED
+tests/test_elementwise.py::test_Neg_13[v17-bfloat16]  # NOT_IMPLEMENTED
+tests/test_elementwise.py::test_Reciprocal_13[v17-bfloat16]  # NOT_IMPLEMENTED
+tests/test_elementwise.py::test_Sigmoid_13[v17-bfloat16]  # NOT_IMPLEMENTED
+tests/test_elementwise.py::test_Softmax_13[v17-bfloat16]  # NOT_IMPLEMENTED
+tests/test_elementwise.py::test_Sqrt_13[v17-bfloat16]  # NOT_IMPLEMENTED
+tests/test_elementwise.py::test_Tanh_13[v17-bfloat16]  # NOT_IMPLEMENTED
+tests/test_elementwise.py::test_LeakyRelu_16[v17-bfloat16]  # NOT_IMPLEMENTED
+tests/test_elementwise.py::test_Relu_14[v17-bfloat16]  # NOT_IMPLEMENTED
+tests/test_elementwise.py::test_Pow_13[uint8-bfloat16]  # NOT_IMPLEMENTED
+tests/test_elementwise.py::test_Pow_13[uint16-bfloat16]  # NOT_IMPLEMENTED
+tests/test_elementwise.py::test_Pow_13[uint32-bfloat16]  # NOT_IMPLEMENTED
+tests/test_elementwise.py::test_Pow_13[uint64-bfloat16]  # NOT_IMPLEMENTED
+tests/test_elementwise.py::test_Pow_13[int8-bfloat16]  # NOT_IMPLEMENTED
+tests/test_elementwise.py::test_Pow_13[int16-bfloat16]  # NOT_IMPLEMENTED
+tests/test_elementwise.py::test_Pow_13[int32-bfloat16]  # NOT_IMPLEMENTED
+tests/test_elementwise.py::test_Pow_13[int64-bfloat16]  # NOT_IMPLEMENTED
+tests/test_elementwise.py::test_Pow_13[float16-bfloat16]  # NOT_IMPLEMENTED
+tests/test_elementwise.py::test_Pow_13[float32-bfloat16]  # NOT_IMPLEMENTED
+tests/test_elementwise.py::test_Pow_13[float64-bfloat16]  # NOT_IMPLEMENTED
+tests/test_elementwise.py::test_Pow_13[bfloat16-int32]  # NOT_IMPLEMENTED
+tests/test_elementwise.py::test_Pow_13[bfloat16-int64]  # NOT_IMPLEMENTED
+tests/test_elementwise.py::test_Pow_13[bfloat16-float16]  # NOT_IMPLEMENTED
+tests/test_elementwise.py::test_Pow_13[bfloat16-float32]  # NOT_IMPLEMENTED
+tests/test_elementwise.py::test_Pow_13[bfloat16-float64]  # NOT_IMPLEMENTED
+tests/test_elementwise.py::test_Pow_13[bfloat16-bfloat16]  # NOT_IMPLEMENTED
+tests/test_linalg.py::test_Det_22[v22-bfloat16]  # NOT_IMPLEMENTED
+tests/test_linalg.py::test_MatMul_13[v17-bfloat16]  # NOT_IMPLEMENTED
+tests/test_manipulation_functions.py::test_Cast_21[from-float16-to-uint4]  # NOT_IMPLEMENTED
+tests/test_manipulation_functions.py::test_Cast_21[from-float16-to-int4]  # NOT_IMPLEMENTED
+tests/test_manipulation_functions.py::test_Cast_21[from-float32-to-uint4]  # NOT_IMPLEMENTED
+tests/test_manipulation_functions.py::test_Cast_21[from-float32-to-int4]  # NOT_IMPLEMENTED
+tests/test_manipulation_functions.py::test_Cast_21[from-float64-to-uint4]  # NOT_IMPLEMENTED
+tests/test_manipulation_functions.py::test_Cast_21[from-float64-to-int4]  # NOT_IMPLEMENTED
+tests/test_manipulation_functions.py::test_Cast_21[from-int8-to-uint4]  # NOT_IMPLEMENTED
+tests/test_manipulation_functions.py::test_Cast_21[from-int8-to-int4]  # NOT_IMPLEMENTED
+tests/test_manipulation_functions.py::test_Cast_21[from-int16-to-uint4]  # NOT_IMPLEMENTED
+tests/test_manipulation_functions.py::test_Cast_21[from-int16-to-int4]  # NOT_IMPLEMENTED
+tests/test_manipulation_functions.py::test_Cast_21[from-int32-to-uint4]  # NOT_IMPLEMENTED
+tests/test_manipulation_functions.py::test_Cast_21[from-int32-to-int4]  # NOT_IMPLEMENTED
+tests/test_manipulation_functions.py::test_Cast_21[from-int64-to-uint4]  # NOT_IMPLEMENTED
+tests/test_manipulation_functions.py::test_Cast_21[from-int64-to-int4]  # NOT_IMPLEMENTED
+tests/test_manipulation_functions.py::test_Cast_21[from-uint8-to-uint4]  # NOT_IMPLEMENTED
+tests/test_manipulation_functions.py::test_Cast_21[from-uint8-to-int4]  # NOT_IMPLEMENTED
+tests/test_manipulation_functions.py::test_Cast_21[from-uint16-to-uint4]  # NOT_IMPLEMENTED
+tests/test_manipulation_functions.py::test_Cast_21[from-uint16-to-int4]  # NOT_IMPLEMENTED
+tests/test_manipulation_functions.py::test_Cast_21[from-uint32-to-uint4]  # NOT_IMPLEMENTED
+tests/test_manipulation_functions.py::test_Cast_21[from-uint32-to-int4]  # NOT_IMPLEMENTED
+tests/test_manipulation_functions.py::test_Cast_21[from-uint64-to-uint4]  # NOT_IMPLEMENTED
+tests/test_manipulation_functions.py::test_Cast_21[from-uint64-to-int4]  # NOT_IMPLEMENTED
+tests/test_manipulation_functions.py::test_Cast_21[from-bool-to-uint4]  # NOT_IMPLEMENTED
+tests/test_manipulation_functions.py::test_Cast_21[from-bool-to-int4]  # NOT_IMPLEMENTED
+tests/test_manipulation_functions.py::test_Cast_21[from-<U0-to-uint4]  # NOT_IMPLEMENTED
+tests/test_manipulation_functions.py::test_Cast_21[from-<U0-to-int4]  # NOT_IMPLEMENTED
+tests/test_manipulation_functions.py::test_Cast_21[from-bfloat16-to-uint4]  # NOT_IMPLEMENTED
+tests/test_manipulation_functions.py::test_Cast_21[from-bfloat16-to-int4]  # NOT_IMPLEMENTED
+tests/test_manipulation_functions.py::test_Cast_21[from-float8_e4m3fn-to-uint4]  # NOT_IMPLEMENTED
+tests/test_manipulation_functions.py::test_Cast_21[from-float8_e4m3fn-to-int4]  # NOT_IMPLEMENTED
+tests/test_manipulation_functions.py::test_Cast_21[from-float8_e4m3fnuz-to-uint4]  # NOT_IMPLEMENTED
+tests/test_manipulation_functions.py::test_Cast_21[from-float8_e4m3fnuz-to-int4]  # NOT_IMPLEMENTED
+tests/test_manipulation_functions.py::test_Cast_21[from-float8_e5m2-to-uint4]  # NOT_IMPLEMENTED
+tests/test_manipulation_functions.py::test_Cast_21[from-float8_e5m2-to-int4]  # NOT_IMPLEMENTED
+tests/test_manipulation_functions.py::test_Cast_21[from-float8_e5m2fnuz-to-uint4]  # NOT_IMPLEMENTED
+tests/test_manipulation_functions.py::test_Cast_21[from-float8_e5m2fnuz-to-int4]  # NOT_IMPLEMENTED
+tests/test_manipulation_functions.py::test_Cast_21[from-uint4-to-uint4]  # NOT_IMPLEMENTED
+tests/test_manipulation_functions.py::test_Cast_21[from-uint4-to-int4]  # NOT_IMPLEMENTED
+tests/test_manipulation_functions.py::test_Cast_21[from-int4-to-uint4]  # NOT_IMPLEMENTED
+tests/test_manipulation_functions.py::test_Cast_21[from-int4-to-int4]  # NOT_IMPLEMENTED
+tests/test_manipulation_functions.py::test_Reshape_21[v21-uint4]  # NOT_IMPLEMENTED
+tests/test_manipulation_functions.py::test_Reshape_21[v21-int4]  # NOT_IMPLEMENTED
+tests/test_manipulation_functions.py::test_Expand_13[v17-bfloat16]  # NOT_IMPLEMENTED
+tests/test_manipulation_functions.py::test_Tile_13[v17-bfloat16]  # NOT_IMPLEMENTED
+tests/test_manipulation_functions.py::test_Pad_21[v21-float8_e4m3fn]  # NOT_IMPLEMENTED
+tests/test_manipulation_functions.py::test_Pad_21[v21-float8_e4m3fnuz]  # NOT_IMPLEMENTED
+tests/test_manipulation_functions.py::test_Pad_21[v21-float8_e5m2]  # NOT_IMPLEMENTED
+tests/test_manipulation_functions.py::test_Pad_21[v21-float8_e5m2fnuz]  # NOT_IMPLEMENTED
+tests/test_manipulation_functions.py::test_Pad_21[v21-uint4]  # NOT_IMPLEMENTED
+tests/test_manipulation_functions.py::test_Pad_21[v21-int4]  # NOT_IMPLEMENTED
+tests/test_manipulation_functions.py::test_Trilu_14[v17-bfloat16]  # NOT_IMPLEMENTED
+tests/test_manipulation_functions.py::test_DepthToSpace_13[v17-bfloat16]  # NOT_IMPLEMENTED
+tests/test_manipulation_functions.py::test_SpaceToDepth_13[v17-bfloat16]  # NOT_IMPLEMENTED
+tests/test_searching.py::test_ArgMax_13[v17-bfloat16]  # NOT_IMPLEMENTED
+tests/test_searching.py::test_ArgMin_13[v17-bfloat16]  # NOT_IMPLEMENTED
+tests/test_searching.py::test_Where_16[v17-bfloat16]  # NOT_IMPLEMENTED
+tests/test_statistical.py::test_CumSum_14[axis-dtype-int32-bfloat16]  # NOT_IMPLEMENTED
+tests/test_statistical.py::test_CumSum_14[axis-dtype-int64-bfloat16]  # NOT_IMPLEMENTED
+tests/test_statistical.py::test_ReduceL1_18[v18-bfloat16]  # NOT_IMPLEMENTED
+tests/test_statistical.py::test_ReduceL2_18[v18-bfloat16]  # NOT_IMPLEMENTED
+tests/test_statistical.py::test_ReduceLogSum_18[v18-bfloat16]  # NOT_IMPLEMENTED
+tests/test_statistical.py::test_ReduceLogSumExp_18[v18-bfloat16]  # ORT overflows to inf without max-subtraction
+tests/test_statistical.py::test_ReduceMax_18[v18-bfloat16]  # NOT_IMPLEMENTED
+tests/test_statistical.py::test_ReduceMax_20[v20-bfloat16]  # NOT_IMPLEMENTED
+tests/test_statistical.py::test_ReduceMean_18[v18-bfloat16]  # NOT_IMPLEMENTED
+tests/test_statistical.py::test_ReduceMin_18[v18-bfloat16]  # NOT_IMPLEMENTED
+tests/test_statistical.py::test_ReduceMin_20[v20-bfloat16]  # NOT_IMPLEMENTED
+tests/test_statistical.py::test_ReduceProd_18[v18-bfloat16]  # NOT_IMPLEMENTED
+tests/test_statistical.py::test_ReduceSum_13[v17-bfloat16]  # NOT_IMPLEMENTED
+tests/test_statistical.py::test_ReduceSumSquare_18[v18-bfloat16]  # NOT_IMPLEMENTED
+tests/test_statistical.py::test_Max_13[v17-bfloat16]  # NOT_IMPLEMENTED
+tests/test_statistical.py::test_Min_13[v17-bfloat16]  # NOT_IMPLEMENTED
+tests/test_statistical.py::test_Sum_13[v17-bfloat16]  # NOT_IMPLEMENTED
