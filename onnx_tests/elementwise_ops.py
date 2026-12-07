@@ -69,7 +69,9 @@ def clip(draw: st.DrawFn, dtype: np.dtype, op: ModuleType) -> TestCaseDraw:
     if isinstance(min, np.ndarray) and np.isnan(min):
         min_value = None
     else:
-        min_value = None if min is None else min[()]
+        # .item() converts to Python int/float; hypothesis requires such native
+        # bounds and ml_dtypes scalars (e.g. bfloat16) are not numbers.Real.
+        min_value = None if min is None else min[()].item()
     max = draw(
         st.one_of(
             st.none(),
@@ -415,11 +417,21 @@ def pow(
         hyn.broadcastable_shapes(shape_x, min_dims=0, max_dims=3, min_side=0)
     )
 
-    inputs: list = [
-        draw(hyn.arrays(dtype_x, shape_x)),
-        draw(hyn.arrays(dtype_y, shape_y)),
-    ]
-    return TestCaseDraw(inputs=inputs, attribute_kwargs={}, spox_fun=op.pow)
+    if dtype_x.kind in "iu":
+        # Overflow of integer exponentiation is unspecified in the ONNX spec.
+        # Restrict the exponent to small non-negative values and bound the base
+        # accordingly so that no element can overflow. (Negative integer powers
+        # of integer bases raise in NumPy, so they are not drawable here.)
+        emax = draw(st.sampled_from([0, 1, 2, 3]))
+        base_max = int(np.iinfo(dtype_x).max)
+        bound = base_max if emax <= 1 else h._int_root(base_max, emax)
+        x = draw(h.arrays(dtype_x, shape_x, min_value=-bound, max_value=bound))
+        y = draw(h.arrays(dtype_y, shape_y, min_value=0, max_value=emax))
+    else:
+        x = draw(h.arrays(dtype_x, shape_x))
+        y = draw(h.arrays(dtype_y, shape_y))
+
+    return TestCaseDraw(inputs=[x, y], attribute_kwargs={}, spox_fun=op.pow)
 
 
 @st.composite

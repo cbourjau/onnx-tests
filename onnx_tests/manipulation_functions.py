@@ -18,10 +18,14 @@ def cast(
         # TODO: The standard is very vague on strings!
         if dtype_out is bool:
             fun = np.vectorize(str)
-        elif dtype_out.kind == "f":
+        elif h._is_float_dtype(dtype_out):
+            # ``ml_dtypes`` scalars do not support float format codes, so format the
+            # value as a Python float.
             format_spec = draw(st.sampled_from(["e", "E", "f", "F"]))
-            fun = np.vectorize(lambda el: format(el, format_spec), otypes=[dtype_in])
-        elif dtype_out.kind in "iu":
+            fun = np.vectorize(
+                lambda el: format(float(el), format_spec), otypes=[dtype_in]
+            )
+        elif dtype_out.kind in "iu" or h._is_ml_dtype(dtype_out):
             fun = np.vectorize(str, otypes=[dtype_in])
         elif dtype_out.kind == "b":
             # TODO: Unclear how booleans should be formatted
