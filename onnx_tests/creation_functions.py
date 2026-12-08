@@ -83,9 +83,10 @@ def range(draw: st.DrawFn, dtype: np.dtype, op: ModuleType) -> TestCaseDraw:
     # File upstream issue to clarify what should happen if delta
     # points in the wrong direction. E.g. `range(1, -32768, 32767)`
 
-    # TODO:
-    # Investigate floating point issues and possibly file a bug
-    # upstream (onnx or onnxruntime TBD).
+    # Known implementation divergences (xfails-ort.txt): the reference evaluator
+    # computes the element count in floating point and undercounts when
+    # `limit - start` exceeds the float64 mantissa, and ORT rounds the float
+    # accumulation differently from the reference under cancellation.
 
     forward = draw(st.booleans())
 
