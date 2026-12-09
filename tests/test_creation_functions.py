@@ -65,3 +65,6 @@ def test_EyeLike_9(data: st.DataObject, dtype_in, dtype_out):  # noqa
 #     (exp,) = run_reference(model).values()
 #
 #     h.assert_allclose(cand, exp)
+
+
+make_test("Range", 11, strats.range, globals())
