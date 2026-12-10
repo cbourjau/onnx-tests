@@ -41,6 +41,9 @@ def run_ort(model: onnx.ModelProto) -> dict[str, np.ndarray]:
 
     opt = ort.SessionOptions()
     opt.graph_optimization_level = ort.GraphOptimizationLevel.ORT_DISABLE_ALL
+    # The default thread pool is expensive to set up per session and
+    # oversubscribes cores when tests run in parallel (pytest-xdist).
+    opt.intra_op_num_threads = 1
     sess = ort.InferenceSession(model.SerializeToString(), sess_options=opt)
     output_names = [meta.name for meta in sess.get_outputs()]
 
