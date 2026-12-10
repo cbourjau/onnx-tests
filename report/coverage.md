@@ -543,6 +543,7 @@
   - [ ] 1
   - [ ] 22
 - [Range](https://github.com/onnx/onnx/blob/main/docs/Operators.md#Range)
+  - [x] 11
   - [ ] 11
   - [ ] 27
 - [Reciprocal](https://github.com/onnx/onnx/blob/main/docs/Operators.md#Reciprocal)

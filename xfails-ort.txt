@@ -294,6 +294,11 @@ tests/test_attention.py::test_Attention_24[past-v24-float64] # ORT disagrees wit
 tests/test_attention.py::test_Attention_24[no_past-v24-bfloat16] # ORT has no bfloat16 Expand implementation
 tests/test_attention.py::test_Attention_24[past-v24-bfloat16] # ORT has no bfloat16 Expand implementation
 
+# Range: the reference evaluator computes the element count in float, losing precision for large deltas
+# (it disagrees with the spec's ceil((limit - start) / delta)); ORT rounds the float accumulation differently.
+tests/test_creation_functions.py::test_Range_11[v17-int64] # reference undercounts elements when (limit - start) exceeds the float64 mantissa; ORT is correct
+tests/test_creation_functions.py::test_Range_11[v17-float32] # ORT and reference differ in last-element rounding under catastrophic cancellation
+
 # Pow:
 tests/test_elementwise.py::test_Pow_13[uint8-int32]    # NOT_IMPLEMENTED
 tests/test_elementwise.py::test_Pow_13[uint8-int64]    # NOT_IMPLEMENTED
