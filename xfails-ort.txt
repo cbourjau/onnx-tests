@@ -222,6 +222,7 @@ tests/test_statistical.py::test_ReduceSum_13[v17-uint32] # ORT has not implement
 tests/test_statistical.py::test_ReduceSum_13[v17-uint64] # ORT has not implemented ReduceSum for uint64
 tests/test_statistical.py::test_ReduceSum_13[v17-float32] # ORT ReduceSum disagrees with reference
 tests/test_statistical.py::test_ReduceSum_13[v17-float64] # ORT ReduceSum disagrees with reference
+tests/test_statistical.py::test_ReduceSum_13[v17-float16] # reference accumulates ReduceSum in float16 (ORT accumulates in float32 and is correct); fixed unreleased upstream in onnx/onnx#8868
 
 # ReduceSumSquare: ORT not implemented or disagrees
 tests/test_statistical.py::test_ReduceSumSquare_18[v18-uint32] # ORT has not implemented ReduceSumSquare for uint32
