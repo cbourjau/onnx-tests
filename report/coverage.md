@@ -45,7 +45,7 @@
   - [ ] 22
 - [Attention](https://github.com/onnx/onnx/blob/main/docs/Operators.md#Attention)
   - [ ] 23
-  - [ ] 24
+  - [x] 24
   - [ ] 25
 - [AveragePool](https://github.com/onnx/onnx/blob/main/docs/Operators.md#AveragePool)
   - [ ] 1
