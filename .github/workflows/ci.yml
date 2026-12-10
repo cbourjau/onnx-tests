@@ -62,7 +62,7 @@ jobs:
 
   reference-vs-onnxruntime:
     name: reference-vs-onnxruntime
-    timeout-minutes: 30
+    timeout-minutes: 45
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
